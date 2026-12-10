@@ -456,6 +456,7 @@ public final class UITheme {
                 @Override
                 public void focusLost(FocusEvent e) {
                     focused = false;
+                    hovered = false;
                     repaint();
                 }
             });
@@ -474,7 +475,7 @@ public final class UITheme {
             int w = getWidth();
             int h = getHeight();
             int offsetY = pressed && isEnabled() ? 1 : 0;
-            boolean activeHighlight = isEnabled() && (hovered || focused);
+            boolean activeHighlight = isEnabled() && hovered;
 
             Color fill;
             Color border;
