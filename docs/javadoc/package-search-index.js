@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.monsterarena.battle"},{"l":"com.monsterarena.enemy"},{"l":"com.monsterarena.factory"},{"l":"com.monsterarena.game"},{"l":"com.monsterarena.main"},{"l":"com.monsterarena.model"},{"l":"com.monsterarena.monster"},{"l":"com.monsterarena.ui"},{"l":"com.monsterarena.util"}];updateSearchResults();
