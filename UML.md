@@ -517,7 +517,7 @@ classDiagram
     GameFrame *-- BattlePanel
     GameFrame *-- RewardPanel
     GameFrame *-- ResultPanel
-    UITheme +-- PixelButton
+    UITheme *-- PixelButton
     MainMenuPanel ..> SpriteGenerator
     MainMenuPanel ..> SoundGenerator
     CharacterSelectionPanel ..> SpriteGenerator
