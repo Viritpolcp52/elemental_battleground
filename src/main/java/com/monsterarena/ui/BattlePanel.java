@@ -165,7 +165,7 @@ public class BattlePanel extends JPanel {
         // Top-right sound toggle
         muteBtn = new UITheme.PixelButton("SFX: ON", UITheme.BTN_NEUTRAL);
         muteBtn.setFont(UITheme.FONT_SMALL);
-        muteBtn.setBounds(Constants.WINDOW_WIDTH - 102, 8, 88, 28);
+        muteBtn.setBounds(Constants.WINDOW_WIDTH - 122, 8, 108, 28);
         muteBtn.addActionListener(e -> {
             boolean muted = SoundGenerator.toggleMute();
             syncMuteButton();
@@ -781,6 +781,10 @@ public class BattlePanel extends JPanel {
                     0, 0, false,
                     enemy.isDefending(), enemy.hasAttackBuff(), enemy.hasDefenseBuff(),
                     enemy.getBurnTurns(), enemy.getPoisonTurns(), enemy.getChillTurns(), enraged);
+
+            // Elemental wheel reference between Player & Enemy HP cards
+            UITheme.drawPixelFrame(g2, w / 2 - 74, 54, 148, 100, new Color(18, 22, 40, 220), UITheme.BORDER_STEEL);
+            UITheme.drawElementalWheelLogo(g2, w / 2, 108);
 
             // Procedural 60 FPS animations: Idle Sine + Squash & Stretch, Attack Lunge, Damage Shake, Defeat Fade+Sink
             int pFrame = (animTick / 22) % 2;

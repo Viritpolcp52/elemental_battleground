@@ -277,6 +277,81 @@ public final class UITheme {
     }
 
     /**
+     * Draws a retro 8-bit Elemental Wheel logo crest centered at {@code (centerX, centerY)}
+     * showing FIRE -> GRASS -> WATER -> FIRE clockwise advantage arrows with NEUTRAL in the center,
+     * using the existing pixel-art element icons.
+     *
+     * @param g       graphics context
+     * @param centerX horizontal center of the crest
+     * @param centerY vertical center of the crest
+     */
+    public static void drawElementalWheelLogo(Graphics2D g, int centerX, int centerY) {
+        int fireX = centerX;
+        int fireY = centerY - 34;
+        int grassX = centerX + 46;
+        int grassY = centerY + 24;
+        int waterX = centerX - 46;
+        int waterY = centerY + 24;
+        int neutralX = centerX;
+        int neutralY = centerY + 4;
+
+        // Faint retro connecting ring behind arrows
+        g.setColor(new Color(70, 86, 128, 120));
+        g.drawOval(centerX - 44, centerY - 34, 88, 72);
+
+        // Clockwise yellow advantage arrows: FIRE -> GRASS -> WATER -> FIRE
+        Color arrowColor = new Color(255, 224, 64);
+        drawPixelArrow(g, fireX + 18, fireY + 8, grassX - 6, grassY - 18, arrowColor);
+        drawPixelArrow(g, grassX - 20, grassY + 2, waterX + 20, waterY + 2, arrowColor);
+        drawPixelArrow(g, waterX + 6, waterY - 18, fireX - 18, fireY + 8, arrowColor);
+
+        // Element badges using existing pixel-art element icons
+        drawElementBadge(g, Element.FIRE, fireX, fireY, new Color(236, 78, 52));
+        drawElementBadge(g, Element.GRASS, grassX, grassY, new Color(72, 204, 96));
+        drawElementBadge(g, Element.WATER, waterX, waterY, new Color(64, 168, 255));
+        drawElementBadge(g, Element.NEUTRAL, neutralX, neutralY, new Color(184, 148, 255));
+    }
+
+    private static void drawElementBadge(Graphics2D g, Element element, int cx, int cy, Color ringColor) {
+        int r = 15;
+        int d = r * 2;
+        g.setColor(Color.BLACK);
+        g.fillOval(cx - r - 2, cy - r - 2, d + 4, d + 4);
+        g.setColor(ringColor);
+        g.fillOval(cx - r, cy - r, d, d);
+        g.setColor(new Color(14, 18, 34));
+        g.fillOval(cx - r + 2, cy - r + 2, d - 4, d - 4);
+
+        Graphics2D iconG = (Graphics2D) g.create();
+        iconG.translate(cx - 10, cy - 10);
+        iconG.scale(1.5, 1.5);
+        drawElementIcon(iconG, element, 0, 0);
+        iconG.dispose();
+    }
+
+    private static void drawPixelArrow(Graphics2D g, int x1, int y1, int x2, int y2, Color color) {
+        double angle = Math.atan2(y2 - y1, x2 - x1);
+        int headLen = 8;
+        double wing = 0.55;
+        int ax1 = (int) Math.round(x2 - headLen * Math.cos(angle - wing));
+        int ay1 = (int) Math.round(y2 - headLen * Math.sin(angle - wing));
+        int ax2 = (int) Math.round(x2 - headLen * Math.cos(angle + wing));
+        int ay2 = (int) Math.round(y2 - headLen * Math.sin(angle + wing));
+
+        // 1px black shadow for crispness
+        g.setColor(Color.BLACK);
+        g.drawLine(x1 + 1, y1 + 1, x2 + 1, y2 + 1);
+        g.drawLine(x2 + 1, y2 + 1, ax1 + 1, ay1 + 1);
+        g.drawLine(x2 + 1, y2 + 1, ax2 + 1, ay2 + 1);
+
+        g.setColor(color);
+        g.drawLine(x1, y1, x2, y2);
+        g.drawLine(x1, y1 + 1, x2, y2 + 1);
+        g.drawLine(x2, y2, ax1, ay1);
+        g.drawLine(x2, y2, ax2, ay2);
+    }
+
+    /**
      * Draws a crisp 14x14 pixel-art status icon: Flame for BURN, Purple Droplet for POISON,
      * and Snowflake for CHILL.
      *
@@ -420,9 +495,9 @@ public final class UITheme {
             drawPixelFrame(g2, 0, offsetY, w, h - offsetY, fill, border);
 
             // 8-bit pixel pointer triangle on hover or keyboard focus
+            int px = 8;
             if (activeHighlight) {
                 int cy = offsetY + (h - offsetY) / 2;
-                int px = 12;
                 g2.setColor(BORDER_GOLD);
                 g2.fillRect(px, cy - 4, 2, 8);
                 g2.fillRect(px + 2, cy - 3, 2, 6);
@@ -434,6 +509,9 @@ public final class UITheme {
             FontMetrics fm = g2.getFontMetrics();
             String label = getText();
             int tx = (w - fm.stringWidth(label)) / 2;
+            if (activeHighlight) {
+                tx = Math.max(px + 12, tx);
+            }
             int ty = offsetY + ((h - offsetY - fm.getHeight()) / 2) + fm.getAscent();
 
             g2.setColor(Color.BLACK);

@@ -72,11 +72,11 @@ public class MainMenuPanel extends JPanel {
         }
 
         int btnW = 240;
-        int btnH = 42;
+        int btnH = 38;
         int centerX = (Constants.WINDOW_WIDTH - btnW) / 2;
 
         UITheme.PixelButton startBtn = new UITheme.PixelButton("START GAME", UITheme.BTN_ATTACK);
-        startBtn.setBounds(centerX, 290, btnW, btnH);
+        startBtn.setBounds(centerX, 296, btnW, btnH);
         startBtn.addActionListener(e -> {
             SoundGenerator.playClick();
             frame.showCharacterSelection();
@@ -84,7 +84,7 @@ public class MainMenuPanel extends JPanel {
         add(startBtn);
 
         UITheme.PixelButton howToBtn = new UITheme.PixelButton("HOW TO PLAY", UITheme.BTN_DEFEND);
-        howToBtn.setBounds(centerX, 344, btnW, btnH);
+        howToBtn.setBounds(centerX, 342, btnW, btnH);
         howToBtn.addActionListener(e -> {
             SoundGenerator.playClick();
             showHowToPlayDialog();
@@ -92,7 +92,7 @@ public class MainMenuPanel extends JPanel {
         add(howToBtn);
 
         soundButton = new UITheme.PixelButton("SOUND: ON", UITheme.BTN_HEAL);
-        soundButton.setBounds(centerX, 398, btnW, btnH);
+        soundButton.setBounds(centerX, 388, btnW, btnH);
         soundButton.addActionListener(e -> {
             boolean muted = SoundGenerator.toggleMute();
             soundButton.setText(muted ? "SOUND: OFF" : "SOUND: ON");
@@ -104,7 +104,7 @@ public class MainMenuPanel extends JPanel {
         add(soundButton);
 
         UITheme.PixelButton exitBtn = new UITheme.PixelButton("EXIT", UITheme.BTN_NEUTRAL);
-        exitBtn.setBounds(centerX, 452, btnW, btnH);
+        exitBtn.setBounds(centerX, 434, btnW, btnH);
         exitBtn.addActionListener(e -> {
             SoundGenerator.playClick();
             SoundGenerator.stopBgm();
@@ -186,44 +186,47 @@ public class MainMenuPanel extends JPanel {
         }
 
         // Title banner frame (flat classic RPG blue + thick white border)
-        UITheme.drawPixelFrame(g2, 90, 26, w - 180, 108, UITheme.PANEL_DARK, UITheme.BORDER_STEEL);
+        UITheme.drawPixelFrame(g2, 90, 14, w - 180, 82, UITheme.PANEL_DARK, UITheme.BORDER_STEEL);
 
         g2.setFont(UITheme.FONT_TITLE);
         FontMetrics fm = g2.getFontMetrics();
         String title = "ELEMENTAL BATTLEGROUND";
         int tx = (w - fm.stringWidth(title)) / 2;
         g2.setColor(Color.BLACK);
-        g2.drawString(title, tx + 3, 80);
+        g2.drawString(title, tx + 3, 57);
         g2.setColor(UITheme.BORDER_GOLD);
-        g2.drawString(title, tx, 77);
+        g2.drawString(title, tx, 54);
 
         g2.setFont(UITheme.FONT_SMALL);
         String subtitle = "ELEMENTAL TURN-BASED RPG  |  3 STAGES  |  9 WAVES";
         FontMetrics sfm = g2.getFontMetrics();
         int sx = (w - sfm.stringWidth(subtitle)) / 2;
         g2.setColor(UITheme.TEXT_MUTED);
-        g2.drawString(subtitle, sx, 112);
+        g2.drawString(subtitle, sx, 82);
+
+        // Elemental wheel logo directly after the game title
+        UITheme.drawElementalWheelLogo(g2, w / 2, 146);
 
         // Three bobbing & 2-frame animated starter monster sprites
         int frameIdx = (tickCounter / 12) % 2;
-        int bob1 = (int) Math.round(Math.sin(tickCounter * 0.12) * 5);
-        int bob2 = (int) Math.round(Math.sin(tickCounter * 0.12 + 2.0) * 5);
-        int bob3 = (int) Math.round(Math.sin(tickCounter * 0.12 + 4.0) * 5);
+        int bob1 = (int) Math.round(Math.sin(tickCounter * 0.12) * 4);
+        int bob2 = (int) Math.round(Math.sin(tickCounter * 0.12 + 2.0) * 4);
+        int bob3 = (int) Math.round(Math.sin(tickCounter * 0.12 + 4.0) * 4);
 
-        g2.drawImage(SpriteGenerator.getMonsterSprite("IGNIS", 96, frameIdx), 210, 162 + bob1, null);
-        g2.drawImage(SpriteGenerator.getMonsterSprite("AQUA", 96, (frameIdx + 1) % 2), (w - 96) / 2, 162 + bob2, null);
-        g2.drawImage(SpriteGenerator.getMonsterSprite("TERRA", 96, frameIdx), w - 306, 162 + bob3, null);
+        g2.drawImage(SpriteGenerator.getMonsterSprite("IGNIS", 76, frameIdx), 220, 192 + bob1, null);
+        g2.drawImage(SpriteGenerator.getMonsterSprite("AQUA", 76, (frameIdx + 1) % 2), (w - 76) / 2, 192 + bob2, null);
+        g2.drawImage(SpriteGenerator.getMonsterSprite("TERRA", 76, frameIdx), w - 296, 192 + bob3, null);
 
         g2.setFont(UITheme.FONT_SMALL);
-        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.FIRE, 224, 260);
+        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.FIRE, 224, 270);
         g2.setColor(SpriteGenerator.getElementColor(com.monsterarena.model.Element.FIRE));
-        g2.drawString("IGNIS", 242, 272);
-        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.WATER, (w - 60) / 2, 260);
+        g2.drawString("IGNIS", 242, 282);
+        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.WATER, (w - 60) / 2, 270);
         g2.setColor(SpriteGenerator.getElementColor(com.monsterarena.model.Element.WATER));
-        g2.drawString("AQUA", (w - 26) / 2, 272);
-        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.GRASS, w - 294, 260);
+        g2.drawString("AQUA", (w - 26) / 2, 282);
+        UITheme.drawElementIcon(g2, com.monsterarena.model.Element.GRASS, w - 294, 270);
         g2.setColor(SpriteGenerator.getElementColor(com.monsterarena.model.Element.GRASS));
-        g2.drawString("TERRA", w - 276, 272);
+        g2.drawString("TERRA", w - 276, 282);
 
         g2.dispose();
     }
