@@ -104,7 +104,6 @@ public class RewardPanel extends JPanel {
         GameManager gm = frame.getGameManager();
         PlayerMonster player = gm.getPlayer();
 
-        // Title banner
         g2.setFont(UITheme.FONT_SUBTITLE);
         String title = "WAVE CLEARED! CHOOSE A SKILL REWARD";
         FontMetrics fm = g2.getFontMetrics();
@@ -153,7 +152,6 @@ public class RewardPanel extends JPanel {
 
             UITheme.drawPixelFrame(g2, cx, cy, cardW, cardH, UITheme.PANEL_DARK, accent);
 
-            // Type badge
             String typeLabel = isActive ? "ACTIVE SKILL" : "PASSIVE SKILL";
             g2.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 45));
             g2.fillRect(cx + 16, cy + 16, 114, 22);
@@ -175,18 +173,15 @@ public class RewardPanel extends JPanel {
                 g2.drawString("PERMANENT", cx + 150, cy + 31);
             }
 
-            // Skill icon / emblem box (Sword for Attack, Plus for Heal, Diamond for Stat Passives)
             UITheme.drawPixelFrame(g2, cx + 82, cy + 56, 110, 86, UITheme.PANEL_MID, accent);
             drawSkillEmblem(g2, skill, cx + 82, cy + 56, 110, 86, accent);
 
-            // Skill name
             g2.setFont(UITheme.FONT_HEADING);
             g2.setColor(UITheme.TEXT_PRIMARY);
             FontMetrics nfm = g2.getFontMetrics();
             String sName = skill.getName();
             g2.drawString(sName, cx + (cardW - nfm.stringWidth(sName)) / 2, cy + 174);
 
-            // Description box
             UITheme.drawPixelFrame(g2, cx + 16, cy + 194, cardW - 32, 102, new Color(18, 20, 32), UITheme.BORDER_STEEL);
             g2.setFont(UITheme.FONT_BODY);
             g2.setColor(UITheme.TEXT_PRIMARY);
@@ -209,7 +204,6 @@ public class RewardPanel extends JPanel {
         );
 
         if (isHeal) {
-            // Crisp pixel-art '+' healing emblem
             Color plusColor = UITheme.HP_GREEN;
             g.setColor(new Color(14, 18, 28));
             g.fillRect(centerX - 8, centerY - 22, 16, 44);
@@ -223,7 +217,6 @@ public class RewardPanel extends JPanel {
             g.fillRect(centerX - 3, centerY - 17, 6, 34);
             g.fillRect(centerX - 17, centerY - 3, 34, 6);
         } else if (isAttack) {
-            // Crisp diagonal pixel-art sword emblem tinted with skill element accent
             int s = 3; // 3px pixel block size
             int ox = centerX - 24;
             int oy = centerY - 24;
@@ -232,7 +225,6 @@ public class RewardPanel extends JPanel {
             Color hiltGold = UITheme.BORDER_GOLD;
             Color gripBrown = new Color(118, 74, 42);
 
-            // Blade diagonal (top-right to bottom-left)
             for (int i = 0; i < 9; i++) {
                 int bx = ox + (13 - i) * s;
                 int by = oy + (2 + i) * s;
@@ -243,40 +235,33 @@ public class RewardPanel extends JPanel {
                 g.setColor(bladeLight);
                 g.fillRect(bx, by, s, s);
             }
-            // Crossguard
             g.setColor(hiltGold);
             g.fillRect(ox + 3 * s, oy + 9 * s, s * 2, s * 2);
             g.fillRect(ox + 4 * s, oy + 10 * s, s * 2, s * 2);
             g.fillRect(ox + 5 * s, oy + 11 * s, s * 2, s * 2);
             g.fillRect(ox + 6 * s, oy + 12 * s, s * 2, s * 2);
-            // Grip & pommel
             g.setColor(gripBrown);
             g.fillRect(ox + 3 * s, oy + 11 * s, s * 2, s * 2);
             g.fillRect(ox + 2 * s, oy + 12 * s, s * 2, s * 2);
             g.setColor(hiltGold);
             g.fillRect(ox + s, oy + 13 * s, s * 2, s * 2);
         } else {
-            // Stat / Passive boost: crisp 8-bit upward upgrade arrow
             int s = 4;
             int ox = centerX - 20;
             int oy = cyOffset(boxY, boxH) - 22;
 
-            // Dark outline
             g.setColor(new Color(14, 16, 28));
             g.fillRect(ox + 3 * s - 2, oy - 2, 4 * s + 4, 2 * s + 4);
             g.fillRect(ox + s - 2, oy + 2 * s - 2, 8 * s + 4, 3 * s + 4);
             g.fillRect(ox + 3 * s - 2, oy + 5 * s - 2, 4 * s + 4, 6 * s + 4);
 
-            // Arrowhead (upward gold arrow)
             g.setColor(accent);
             g.fillRect(ox + 4 * s, oy, 2 * s, s);
             g.fillRect(ox + 3 * s, oy + s, 4 * s, s);
             g.fillRect(ox + 2 * s, oy + 2 * s, 6 * s, s);
             g.fillRect(ox + s, oy + 3 * s, 8 * s, 2 * s);
-            // Arrow shaft
             g.fillRect(ox + 3 * s, oy + 5 * s, 4 * s, 6 * s);
 
-            // Bright inner highlight
             g.setColor(new Color(255, 246, 176));
             g.fillRect(ox + 4 * s, oy + s, s, 9 * s);
         }

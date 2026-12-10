@@ -77,7 +77,6 @@ public class ResultPanel extends JPanel {
         g2.setColor(flatBg);
         g2.fillRect(0, 0, w, h);
 
-        // Header banner
         UITheme.drawPixelFrame(g2, 160, 26, w - 320, 90, UITheme.PANEL_DARK, accent);
         g2.setFont(UITheme.FONT_TITLE);
         String headline = victory ? "CLEAR GAME!" : "GAME OVER";
@@ -95,7 +94,6 @@ public class ResultPanel extends JPanel {
         g2.setColor(UITheme.TEXT_PRIMARY);
         g2.drawString(sub, (w - sfm.stringWidth(sub)) / 2, 104);
 
-        // Summary panel
         UITheme.drawPixelFrame(g2, 120, 136, w - 240, 280, UITheme.PANEL_DARK, accent);
 
         GameManager gm = frame.getGameManager();

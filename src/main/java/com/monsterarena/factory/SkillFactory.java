@@ -19,7 +19,6 @@ public final class SkillFactory {
     private static final Map<String, Skill> SKILL_REGISTRY = new LinkedHashMap<>();
 
     static {
-        // 5 Unlockable Active Skills (20-35 MP)
         register(new ActiveSkill(
                 "active_power_strike",
                 "Power Strike",
@@ -71,7 +70,6 @@ public final class SkillFactory {
                 true
         ));
 
-        // 7 Unlockable Passive Skills
         register(new PassiveSkill(
                 "passive_iron_skin",
                 "Iron Skin",
@@ -124,7 +122,6 @@ public final class SkillFactory {
     }
 
     private SkillFactory() {
-        // Utility factory class
     }
 
     private static void register(Skill skill) {

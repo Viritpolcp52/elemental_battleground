@@ -25,7 +25,6 @@ public final class SpriteGenerator {
     private static final Map<String, BufferedImage> RAW_RESOURCE_CACHE = new HashMap<>();
 
     private SpriteGenerator() {
-        // Utility class
     }
 
     /**
@@ -162,7 +161,6 @@ public final class SpriteGenerator {
 
         switch (stage) {
             case 1 -> {
-                // Stage 1: Enchanted Forest (8-bit saturated greens & retro sky blue)
                 skyMain = new Color(36, 112, 168);
                 skyBand = new Color(56, 144, 196);
                 terrainDark = new Color(24, 72, 36);
@@ -173,7 +171,6 @@ public final class SpriteGenerator {
                 padBorder = new Color(112, 224, 96);
             }
             case 2 -> {
-                // Stage 2: Volcanic Land (8-bit crimson sky, obsidian peaks & lava tiles)
                 skyMain = new Color(88, 24, 32);
                 skyBand = new Color(132, 40, 32);
                 terrainDark = new Color(40, 20, 24);
@@ -184,7 +181,6 @@ public final class SpriteGenerator {
                 padBorder = new Color(248, 136, 40);
             }
             default -> {
-                // Stage 3: Dark Realm (8-bit midnight purple, void spires & neon rim)
                 skyMain = new Color(16, 12, 40);
                 skyBand = new Color(32, 20, 68);
                 terrainDark = new Color(24, 16, 48);
@@ -199,13 +195,11 @@ public final class SpriteGenerator {
         int horizonY = (int) (height * 0.58);
         int px = 8; // 8px chunky pixel grid
 
-        // Flat banded retro sky
         g.setColor(skyMain);
         g.fillRect(0, 0, width, horizonY);
         g.setColor(skyBand);
         g.fillRect(0, horizonY - 48, width, 48);
 
-        // Stepped pixel clouds / embers / stars in sky
         g.setColor(stage == 1 ? new Color(232, 244, 252) : (stage == 2 ? new Color(248, 184, 56) : new Color(216, 192, 255)));
         for (int i = 0; i < 6; i++) {
             int cx = 64 + i * 156;
@@ -219,7 +213,6 @@ public final class SpriteGenerator {
             }
         }
 
-        // Chunky pixel-stepped trees (Stage 1) or mountains/spires (Stage 2 & 3)
         for (int x = 0; x < width; x += 64) {
             if (stage == 1) {
                 int treeH = 40 + ((x * 5) % 24);
@@ -239,7 +232,6 @@ public final class SpriteGenerator {
             }
         }
 
-        // Flat pixelated ground plane + blocky retro tile pattern
         g.setColor(groundMain);
         g.fillRect(0, horizonY, width, height - horizonY);
 
@@ -252,11 +244,9 @@ public final class SpriteGenerator {
             }
         }
 
-        // Thick pixel horizon line
         g.setColor(padBorder);
         g.fillRect(0, horizonY - 4, width, 4);
 
-        // Stepped 8-bit pixel battle pads (left player, right enemy)
         drawPixelPlatform(g, 110, horizonY + 42, 190, 44, padFill, padBorder);
         drawPixelPlatform(g, width - 300, horizonY + 18, 200, 48, padFill, padBorder);
     }

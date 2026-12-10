@@ -60,7 +60,6 @@ public final class UITheme {
     public static final Font FONT_DAMAGE = new Font(PIXEL_FONT_FAMILY, Font.BOLD, 20);
 
     private UITheme() {
-        // Utility theme class
     }
 
     private static String resolvePixelFontFamily() {
@@ -102,19 +101,15 @@ public final class UITheme {
      * @param border thick outer border color
      */
     public static void drawPixelFrame(Graphics2D g, int x, int y, int w, int h, Color fill, Color border) {
-        // Solid outer black frame
         g.setColor(Color.BLACK);
         g.fillRect(x, y, w, h);
 
-        // Thick bright border (2px)
         g.setColor(border != null ? border : BORDER_STEEL);
         g.fillRect(x + 2, y + 2, w - 4, h - 4);
 
-        // Inner black separator (2px)
         g.setColor(Color.BLACK);
         g.fillRect(x + 4, y + 4, w - 8, h - 8);
 
-        // Flat solid interior fill
         g.setColor(fill != null ? fill : PANEL_DARK);
         g.fillRect(x + 6, y + 6, Math.max(0, w - 12), Math.max(0, h - 12));
     }
@@ -142,7 +137,6 @@ public final class UITheme {
             int max,
             Color barColor,
             String label) {
-        // Thick white/black pixel border
         g.setColor(BORDER_STEEL);
         g.fillRect(x, y, w, h);
         g.setColor(Color.BLACK);
@@ -153,7 +147,6 @@ public final class UITheme {
         int innerW = w - 6;
         int innerH = h - 6;
 
-        // Segmented 8-bit blocks
         int totalBlocks = 16;
         int gap = 2;
         double ratio = max > 0 ? Math.max(0.0, Math.min(1.0, current / max)) : 0.0;
@@ -295,17 +288,14 @@ public final class UITheme {
         int neutralX = centerX;
         int neutralY = centerY + 4;
 
-        // Faint retro connecting ring behind arrows
         g.setColor(new Color(70, 86, 128, 120));
         g.drawOval(centerX - 44, centerY - 34, 88, 72);
 
-        // Clockwise yellow advantage arrows: FIRE -> GRASS -> WATER -> FIRE
         Color arrowColor = new Color(255, 224, 64);
         drawPixelArrow(g, fireX + 18, fireY + 8, grassX - 6, grassY - 18, arrowColor);
         drawPixelArrow(g, grassX - 20, grassY + 2, waterX + 20, waterY + 2, arrowColor);
         drawPixelArrow(g, waterX + 6, waterY - 18, fireX - 18, fireY + 8, arrowColor);
 
-        // Element badges using existing pixel-art element icons
         drawElementBadge(g, Element.FIRE, fireX, fireY, new Color(236, 78, 52));
         drawElementBadge(g, Element.GRASS, grassX, grassY, new Color(72, 204, 96));
         drawElementBadge(g, Element.WATER, waterX, waterY, new Color(64, 168, 255));
@@ -338,7 +328,6 @@ public final class UITheme {
         int ax2 = (int) Math.round(x2 - headLen * Math.cos(angle + wing));
         int ay2 = (int) Math.round(y2 - headLen * Math.sin(angle + wing));
 
-        // 1px black shadow for crispness
         g.setColor(Color.BLACK);
         g.drawLine(x1 + 1, y1 + 1, x2 + 1, y2 + 1);
         g.drawLine(x2 + 1, y2 + 1, ax1 + 1, ay1 + 1);
@@ -495,7 +484,6 @@ public final class UITheme {
 
             drawPixelFrame(g2, 0, offsetY, w, h - offsetY, fill, border);
 
-            // 8-bit pixel pointer triangle on hover or keyboard focus
             int px = 8;
             if (activeHighlight) {
                 int cy = offsetY + (h - offsetY) / 2;

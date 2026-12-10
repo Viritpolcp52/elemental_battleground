@@ -179,13 +179,11 @@ public class MainMenuPanel extends JPanel {
         g2.setColor(UITheme.BG_DEEP);
         g2.fillRect(0, 0, w, h);
 
-        // Retro 8-bit starfield / embers
         for (Particle p : particles) {
             g2.setColor(p.color);
             g2.fillRect((int) p.x, (int) p.y, p.size * 2, p.size * 2);
         }
 
-        // Title banner frame (flat classic RPG blue + thick white border)
         UITheme.drawPixelFrame(g2, 90, 14, w - 180, 82, UITheme.PANEL_DARK, UITheme.BORDER_STEEL);
 
         g2.setFont(UITheme.FONT_TITLE);
@@ -204,10 +202,8 @@ public class MainMenuPanel extends JPanel {
         g2.setColor(UITheme.TEXT_MUTED);
         g2.drawString(subtitle, sx, 82);
 
-        // Elemental wheel logo directly after the game title
         UITheme.drawElementalWheelLogo(g2, w / 2, 146);
 
-        // Three bobbing & 2-frame animated starter monster sprites
         int frameIdx = (tickCounter / 12) % 2;
         int bob1 = (int) Math.round(Math.sin(tickCounter * 0.12) * 4);
         int bob2 = (int) Math.round(Math.sin(tickCounter * 0.12 + 2.0) * 4);

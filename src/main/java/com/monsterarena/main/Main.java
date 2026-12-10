@@ -12,7 +12,6 @@ import javax.swing.UIManager;
 public final class Main {
 
     private Main() {
-        // Entry point class
     }
 
     /**

@@ -27,7 +27,6 @@ public final class SoundGenerator {
     private static Clip bgmClip;
 
     private SoundGenerator() {
-        // Utility class
     }
 
     /**
@@ -245,7 +244,6 @@ public final class SoundGenerator {
                 gain.setValue(clamped);
             }
         } catch (Exception ignored) {
-            // Optional control
         }
     }
 }

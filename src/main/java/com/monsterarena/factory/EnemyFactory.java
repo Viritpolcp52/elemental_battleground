@@ -17,7 +17,6 @@ import com.monsterarena.model.Enemy;
 public final class EnemyFactory {
 
     private EnemyFactory() {
-        // Utility factory class
     }
 
     /**

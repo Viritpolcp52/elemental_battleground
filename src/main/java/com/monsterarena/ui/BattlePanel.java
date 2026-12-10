@@ -162,7 +162,6 @@ public class BattlePanel extends JPanel {
         setPreferredSize(new Dimension(Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT));
         setLayout(null);
 
-        // Top-right sound toggle
         muteBtn = new UITheme.PixelButton("SFX: ON", UITheme.BTN_NEUTRAL);
         muteBtn.setFont(UITheme.FONT_SMALL);
         muteBtn.setBounds(Constants.WINDOW_WIDTH - 122, 8, 108, 28);
@@ -175,7 +174,6 @@ public class BattlePanel extends JPanel {
         });
         add(muteBtn);
 
-        // Bottom-left scrolling battle log
         battleLogArea = new JTextArea();
         battleLogArea.setEditable(false);
         battleLogArea.setLineWrap(true);
@@ -191,7 +189,6 @@ public class BattlePanel extends JPanel {
         logScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         add(logScrollPane);
 
-        // Bottom-right command deck (CardLayout: ACTIONS <-> SKILLS)
         deckLayout = new CardLayout();
         commandDeckPanel = new JPanel(deckLayout);
         commandDeckPanel.setOpaque(false);
@@ -232,7 +229,6 @@ public class BattlePanel extends JPanel {
 
         commandDeckPanel.add(mainActionsPanel, "ACTIONS");
 
-        // Skills sub-panel
         JPanel skillsContainer = new JPanel(null);
         skillsContainer.setOpaque(false);
 
@@ -256,7 +252,6 @@ public class BattlePanel extends JPanel {
 
         commandDeckPanel.add(skillsContainer, "SKILLS");
 
-        // ~60 FPS procedural animation timer (idle breathing, squash/stretch, lunge, shake, defeat fade, popups)
         Timer animTimer = new Timer(16, e -> {
             if (!isShowing() || battleSystem == null) {
                 return;
@@ -378,7 +373,6 @@ public class BattlePanel extends JPanel {
             return;
         }
 
-        // Audio & visual feedback for player's action
         playActionSound(action, skill, result);
         int enemyLaneY = 186;
         int playerLaneY = 186;
@@ -535,7 +529,6 @@ public class BattlePanel extends JPanel {
         Color dmgColor;
         boolean shimmer = false;
         if (isCrit && isSuper) {
-            // Special Radiant Magenta-Gold shimmer for Critical + Super Effective!
             dmgColor = new Color(255, 72, 232);
             shimmer = true;
         } else if (isCrit) {
@@ -742,11 +735,9 @@ public class BattlePanel extends JPanel {
         int h = getHeight();
         GameManager gm = frame.getGameManager();
 
-        // Arena backdrop
         int stage = gm.getStageManager().getCurrentStage();
         SpriteGenerator.drawStageBackdrop(g2, stage, w, 348);
 
-        // Top Header Bar (solid flat 8-bit bar with thick white border)
         g2.setColor(UITheme.PANEL_MID);
         g2.fillRect(0, 0, w, 44);
         g2.setColor(UITheme.BORDER_STEEL);
@@ -760,21 +751,18 @@ public class BattlePanel extends JPanel {
             PlayerMonster player = battleSystem.getPlayer();
             Enemy enemy = battleSystem.getEnemy();
 
-            // Passive skill summary strip in header
             List<PassiveSkill> passives = player.getPassiveSkills();
             g2.setFont(UITheme.FONT_SMALL);
             g2.setColor(passives.isEmpty() ? UITheme.TEXT_MUTED : UITheme.HP_GREEN);
             g2.drawString("PASSIVES: " + passives.size() + " | TURN: " + battleSystem.getTurnManager().getTurnNumber(),
                     580, 27);
 
-            // Player Status Card (top-left)
             drawCombatantCard(g2, 24, 58, 344, 98, player.getName(), player.getRoleTitle(),
                     player.getElement(), displayedPlayerHp, player.getMaxHp(),
                     displayedPlayerMp, player.getMaxMp(), true,
                     player.isDefending(), player.hasAttackBuff(), player.hasDefenseBuff(),
                     player.getBurnTurns(), player.getPoisonTurns(), player.getChillTurns(), false);
 
-            // Enemy Status Card (top-right)
             boolean enraged = enemy instanceof Boss boss && boss.isEnraged();
             drawCombatantCard(g2, w - 368, 58, 344, 90, enemy.getName(), enemy.getRoleTitle(),
                     enemy.getElement(), displayedEnemyHp, enemy.getMaxHp(),
@@ -782,11 +770,9 @@ public class BattlePanel extends JPanel {
                     enemy.isDefending(), enemy.hasAttackBuff(), enemy.hasDefenseBuff(),
                     enemy.getBurnTurns(), enemy.getPoisonTurns(), enemy.getChillTurns(), enraged);
 
-            // Elemental wheel reference between Player & Enemy HP cards
             UITheme.drawPixelFrame(g2, w / 2 - 74, 54, 148, 100, new Color(18, 22, 40, 220), UITheme.BORDER_STEEL);
             UITheme.drawElementalWheelLogo(g2, w / 2, 108);
 
-            // Procedural 60 FPS animations: Idle Sine + Squash & Stretch, Attack Lunge, Damage Shake, Defeat Fade+Sink
             int pFrame = (animTick / 22) % 2;
             int eFrame = ((animTick + 11) / 22) % 2;
             int enemySize = enemy.isBoss() ? 136 : 112;
@@ -838,11 +824,9 @@ public class BattlePanel extends JPanel {
             }
         }
 
-        // Elemental attack VFX & Heal aura VFX
         drawAttackEffects(g2);
         drawHealEffects(g2);
 
-        // Center-aligned & screen-clamped floating damage / status popups
         g2.setFont(UITheme.FONT_DAMAGE);
         FontMetrics pfm = g2.getFontMetrics();
         for (FloatingPopup p : popups) {
@@ -868,7 +852,6 @@ public class BattlePanel extends JPanel {
             }
         }
 
-        // Bottom HUD background frame
         g2.setColor(UITheme.BG_DEEP);
         g2.fillRect(0, 348, w, h - 348);
         UITheme.drawPixelFrame(g2, 10, 352, w - 20, h - 360, UITheme.PANEL_DARK, UITheme.BORDER_STEEL);
@@ -892,7 +875,6 @@ public class BattlePanel extends JPanel {
         float alpha = Math.max(0.0f, 1.0f - defeatProgress);
         int sinkY = (int) Math.round(defeatProgress * 26.0);
 
-        // Idle squash & stretch (~4% height, ~2.5% width) anchored to feet
         double scaleY = 1.0 + wave * 0.04;
         double scaleX = 1.0 - wave * 0.025;
         int drawW = Math.max(1, (int) Math.round(baseW * scaleX));
@@ -902,7 +884,6 @@ public class BattlePanel extends JPanel {
         int drawX = baseX + (baseW - drawW) / 2;
         int drawY = baseY + (baseH - drawH) + bobY + sinkY;
 
-        // Single flat pixelated oval shadow under feet (snapped to 2px steps)
         int shadowBaseW = Math.max(36, baseW - 26);
         int shadowW = (((int) Math.round(shadowBaseW * (1.0 - wave * 0.06))) / 2) * 2;
         int shadowH = 14;
@@ -977,7 +958,6 @@ public class BattlePanel extends JPanel {
             int r = (int) (18 + progress * 44);
             Color base = SpriteGenerator.getElementColor(fx.element);
 
-            // Slash arc across target
             g.setStroke(new BasicStroke(4f));
             g.setColor(new Color(255, 255, 255, (int) (alpha * 230)));
             int sx1 = fx.centerX - 38 + (int) (progress * 18);
@@ -990,7 +970,6 @@ public class BattlePanel extends JPanel {
             g.setColor(new Color(base.getRed(), base.getGreen(), base.getBlue(), (int) (alpha * 220)));
             g.drawOval(fx.centerX - r, fx.centerY - r, r * 2, r * 2);
 
-            // Elemental burst particles (fireballs, water drops, leaf blades, or impact sparks)
             for (int i = 0; i < 8; i++) {
                 double angle = (Math.PI * 2.0 * i) / 8.0 + progress * 0.8;
                 int px = fx.centerX + (int) Math.round(Math.cos(angle) * r);
@@ -1022,13 +1001,11 @@ public class BattlePanel extends JPanel {
             double progress = 1.0 - (hx.life / (double) hx.maxLife);
             float alpha = Math.max(0f, Math.min(1f, hx.life / (float) hx.maxLife));
 
-            // Expanding soft green healing ring
             int ringW = (int) (46 + progress * 40);
             g.setColor(new Color(72, 224, 118, (int) (alpha * 180)));
             g.setStroke(new BasicStroke(2.5f));
             g.drawOval(hx.centerX - ringW / 2, hx.centerY + 26 - ringW / 5, ringW, ringW / 3);
 
-            // Rising pixel '+' heal crosses around the monster
             for (int i = 0; i < 6; i++) {
                 int cx = hx.centerX - 36 + (i * 14);
                 int cy = hx.centerY + 18 - (int) (progress * 54) - (i % 2) * 14;
@@ -1109,7 +1086,6 @@ public class BattlePanel extends JPanel {
 
         UITheme.drawElementTag(g, x + w - 96, y + 8, element);
 
-        // Status badges & icons row
         g.setFont(UITheme.FONT_SMALL);
         int badgeX = x + 12;
         g.setColor(enraged ? UITheme.HP_RED : UITheme.TEXT_MUTED);
@@ -1150,7 +1126,6 @@ public class BattlePanel extends JPanel {
             g.drawString(chillTurns + "t", badgeX + 16, y + 38);
         }
 
-        // HP bar
         double ratio = maxHp > 0 ? dispHp / maxHp : 0;
         UITheme.drawStatBar(g, x + 12, y + 46, w - 24, 18, dispHp, maxHp,
                 UITheme.getDynamicHpColor(ratio),

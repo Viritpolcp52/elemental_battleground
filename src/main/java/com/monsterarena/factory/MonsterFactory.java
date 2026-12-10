@@ -23,7 +23,6 @@ public final class MonsterFactory {
     }
 
     private MonsterFactory() {
-        // Utility factory class
     }
 
     /**

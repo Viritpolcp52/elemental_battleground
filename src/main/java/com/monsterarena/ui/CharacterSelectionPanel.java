@@ -96,7 +96,6 @@ public class CharacterSelectionPanel extends JPanel {
         g2.setColor(UITheme.BG_DEEP);
         g2.fillRect(0, 0, w, h);
 
-        // Header
         g2.setFont(UITheme.FONT_SUBTITLE);
         String heading = "CHOOSE YOUR MONSTER";
         FontMetrics fm = g2.getFontMetrics();
@@ -123,7 +122,6 @@ public class CharacterSelectionPanel extends JPanel {
 
             UITheme.drawPixelFrame(g2, cx, cy, cardW, cardH, UITheme.PANEL_DARK, elemColor);
 
-            // Title & role
             g2.setFont(UITheme.FONT_SUBTITLE);
             g2.setColor(UITheme.TEXT_PRIMARY);
             g2.drawString(m.getName(), cx + 18, cy + 32);
@@ -134,7 +132,6 @@ public class CharacterSelectionPanel extends JPanel {
             g2.setColor(elemColor);
             g2.drawString(m.getRoleTitle().toUpperCase(), cx + 18, cy + 50);
 
-            // Sprite box (2-frame animated 32x32 pixel model)
             int bob = (int) Math.round(Math.sin(tick * 0.14 + i * 1.5) * 4);
             int animFrame = ((tick + i * 6) / 11) % 2;
             BufferedImage sprite = SpriteGenerator.getMonsterSprite(m.getName(), 96, animFrame);
@@ -144,7 +141,6 @@ public class CharacterSelectionPanel extends JPanel {
             g2.drawRect(cx + 68, cy + 62, 144, 110);
             g2.drawImage(sprite, cx + 92, cy + 68 + bob, null);
 
-            // Stat bars
             int statY = cy + 186;
             UITheme.drawStatBar(g2, cx + 18, statY, cardW - 36, 18, m.getMaxHp(), 150,
                     UITheme.HP_GREEN, "HP: " + m.getMaxHp());
@@ -153,7 +149,6 @@ public class CharacterSelectionPanel extends JPanel {
             UITheme.drawStatBar(g2, cx + 18, statY + 48, cardW - 36, 18, m.getBaseDefense(), 20,
                     UITheme.MP_CYAN, "DEF: " + m.getBaseDefense());
 
-            // Signature skill box
             int skillBoxY = cy + 266;
             UITheme.drawPixelFrame(g2, cx + 14, skillBoxY, cardW - 28, 76, UITheme.PANEL_MID, UITheme.BORDER_STEEL);
             g2.setFont(UITheme.FONT_SMALL);
