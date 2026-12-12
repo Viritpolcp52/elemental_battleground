@@ -86,17 +86,17 @@
 
 เอกสารอธิบายคลาส อินเทอร์เฟซ อีนัม และเมธอดทั้งหมดของโปรเจกต์ในรูปแบบ **HTML JavaDoc** สามารถเปิดดูได้จากลิงก์ด้านล่างนี้:
 
-- **[เปิดเอกสาร JavaDoc หลัก (docs/javadoc/index.html)](docs/javadoc/index.html)**
+- **[เปิดเอกสาร JavaDoc ออนไลน์ (GitHub Pages)](https://viritpolcp52.github.io/elemental_battleground/javadoc/)** *(หรือเปิดไฟล์ในเครื่อง: [`docs/javadoc/index.html`](docs/javadoc/index.html))*
 - สรุปรายแพ็กเกจ:
-  - [`com.elementalbattleground.main`](docs/javadoc/com/elementalbattleground/main/package-summary.html) — จุดเริ่มต้นโปรแกรมบน Swing EDT
-  - [`com.elementalbattleground.model`](docs/javadoc/com/elementalbattleground/model/package-summary.html) — โมเดลหลัก (`Character`, `PlayerMonster`, `Enemy`, `Boss`, `Skill`, `ActiveSkill`, `PassiveSkill`, `Element`, `StatusEffect`)
-  - [`com.elementalbattleground.monster`](docs/javadoc/com/elementalbattleground/monster/package-summary.html) — มอนสเตอร์ผู้เล่นทั้ง 3 ตัว (`FireMonster`, `WaterMonster`, `GrassMonster`)
-  - [`com.elementalbattleground.enemy`](docs/javadoc/com/elementalbattleground/enemy/package-summary.html) — ศัตรูและบอสทั้ง 9 คลาสพร้อม AI เฉพาะตัว
-  - [`com.elementalbattleground.factory`](docs/javadoc/com/elementalbattleground/factory/package-summary.html) — คลาสสร้างออบเจกต์ (`MonsterFactory`, `EnemyFactory`, `SkillFactory`)
-  - [`com.elementalbattleground.battle`](docs/javadoc/com/elementalbattleground/battle/package-summary.html) — เครื่องยนต์การต่อสู้ (`BattleSystem`, `DamageCalculator`, `EnemyAI`, `TurnManager`, `BattleListener`)
-  - [`com.elementalbattleground.game`](docs/javadoc/com/elementalbattleground/game/package-summary.html) — ระบบจัดการด่านและรางวัล (`GameManager`, `StageManager`, `WaveManager`, `RewardManager`)
-  - [`com.elementalbattleground.ui`](docs/javadoc/com/elementalbattleground/ui/package-summary.html) — หน้าจอ Custom Swing UI ทั้งหมด
-  - [`com.elementalbattleground.util`](docs/javadoc/com/elementalbattleground/util/package-summary.html) — ตัวสร้างภาพ Pixel-Art (`SpriteGenerator`), เสียง 8-Bit (`SoundGenerator`) และค่าคงที่ (`Constants`)
+  - [`com.elementalbattleground.main`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/main/package-summary.html) — จุดเริ่มต้นโปรแกรมบน Swing EDT
+  - [`com.elementalbattleground.model`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/model/package-summary.html) — โมเดลหลัก (`Character`, `PlayerMonster`, `Enemy`, `Boss`, `Skill`, `ActiveSkill`, `PassiveSkill`, `Element`, `StatusEffect`)
+  - [`com.elementalbattleground.monster`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/monster/package-summary.html) — มอนสเตอร์ผู้เล่นทั้ง 3 ตัว (`FireMonster`, `WaterMonster`, `GrassMonster`)
+  - [`com.elementalbattleground.enemy`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/enemy/package-summary.html) — ศัตรูและบอสทั้ง 9 คลาสพร้อม AI เฉพาะตัว
+  - [`com.elementalbattleground.factory`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/factory/package-summary.html) — คลาสสร้างออบเจกต์ (`MonsterFactory`, `EnemyFactory`, `SkillFactory`)
+  - [`com.elementalbattleground.battle`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/battle/package-summary.html) — เครื่องยนต์การต่อสู้ (`BattleSystem`, `DamageCalculator`, `EnemyAI`, `TurnManager`, `BattleListener`)
+  - [`com.elementalbattleground.game`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/game/package-summary.html) — ระบบจัดการด่านและรางวัล (`GameManager`, `StageManager`, `WaveManager`, `RewardManager`)
+  - [`com.elementalbattleground.ui`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/ui/package-summary.html) — หน้าจอ Custom Swing UI ทั้งหมด
+  - [`com.elementalbattleground.util`](https://viritpolcp52.github.io/elemental_battleground/javadoc/com/elementalbattleground/util/package-summary.html) — ตัวสร้างภาพ Pixel-Art (`SpriteGenerator`), เสียง 8-Bit (`SoundGenerator`) และค่าคงที่ (`Constants`)
 
 ---
 

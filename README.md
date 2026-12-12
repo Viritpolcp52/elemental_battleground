@@ -58,4 +58,4 @@ elemental_battleground/
 ## Documentation Links
 - **Project Report & User Manual (คู่มือการใช้งาน + อธิบาย OOP & JUnit):** [REPORT.md](REPORT.md)
 - **Complete UML Class Diagrams (แยก 3 ระบบครบ 48 คลาส):** [UML.md](UML.md)
-- **JavaDoc HTML API Reference:** [docs/javadoc/index.html](docs/javadoc/index.html)
+- **JavaDoc HTML API Reference:** [Online GitHub Pages](https://viritpolcp52.github.io/elemental_battleground/javadoc/) | [Local (`docs/javadoc/index.html`)](docs/javadoc/index.html)
