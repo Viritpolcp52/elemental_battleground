@@ -15,7 +15,7 @@
      java -jar ElementalBattleground.jar
      ```
 - **วิธีที่ 2 — รันผ่าน IntelliJ IDEA:**
-  - เปิดโปรเจกต์ `elemental_battleground` แล้วกด Run ที่คลาส `com.monsterarena.main.Main`
+  - เปิดโปรเจกต์ `elemental_battleground` แล้วกด Run ที่คลาส `com.elementalbattleground.main.Main`
 
 ---
 
@@ -88,15 +88,15 @@
 
 - **[เปิดเอกสาร JavaDoc หลัก (docs/javadoc/index.html)](docs/javadoc/index.html)**
 - สรุปรายแพ็กเกจ:
-  - [`com.monsterarena.main`](docs/javadoc/com/monsterarena/main/package-summary.html) — จุดเริ่มต้นโปรแกรมบน Swing EDT
-  - [`com.monsterarena.model`](docs/javadoc/com/monsterarena/model/package-summary.html) — โมเดลหลัก (`Character`, `PlayerMonster`, `Enemy`, `Boss`, `Skill`, `ActiveSkill`, `PassiveSkill`, `Element`, `StatusEffect`)
-  - [`com.monsterarena.monster`](docs/javadoc/com/monsterarena/monster/package-summary.html) — มอนสเตอร์ผู้เล่นทั้ง 3 ตัว (`FireMonster`, `WaterMonster`, `GrassMonster`)
-  - [`com.monsterarena.enemy`](docs/javadoc/com/monsterarena/enemy/package-summary.html) — ศัตรูและบอสทั้ง 9 คลาสพร้อม AI เฉพาะตัว
-  - [`com.monsterarena.factory`](docs/javadoc/com/monsterarena/factory/package-summary.html) — คลาสสร้างออบเจกต์ (`MonsterFactory`, `EnemyFactory`, `SkillFactory`)
-  - [`com.monsterarena.battle`](docs/javadoc/com/monsterarena/battle/package-summary.html) — เครื่องยนต์การต่อสู้ (`BattleSystem`, `DamageCalculator`, `EnemyAI`, `TurnManager`, `BattleListener`)
-  - [`com.monsterarena.game`](docs/javadoc/com/monsterarena/game/package-summary.html) — ระบบจัดการด่านและรางวัล (`GameManager`, `StageManager`, `WaveManager`, `RewardManager`)
-  - [`com.monsterarena.ui`](docs/javadoc/com/monsterarena/ui/package-summary.html) — หน้าจอ Custom Swing UI ทั้งหมด
-  - [`com.monsterarena.util`](docs/javadoc/com/monsterarena/util/package-summary.html) — ตัวสร้างภาพ Pixel-Art (`SpriteGenerator`), เสียง 8-Bit (`SoundGenerator`) และค่าคงที่ (`Constants`)
+  - [`com.elementalbattleground.main`](docs/javadoc/com/elementalbattleground/main/package-summary.html) — จุดเริ่มต้นโปรแกรมบน Swing EDT
+  - [`com.elementalbattleground.model`](docs/javadoc/com/elementalbattleground/model/package-summary.html) — โมเดลหลัก (`Character`, `PlayerMonster`, `Enemy`, `Boss`, `Skill`, `ActiveSkill`, `PassiveSkill`, `Element`, `StatusEffect`)
+  - [`com.elementalbattleground.monster`](docs/javadoc/com/elementalbattleground/monster/package-summary.html) — มอนสเตอร์ผู้เล่นทั้ง 3 ตัว (`FireMonster`, `WaterMonster`, `GrassMonster`)
+  - [`com.elementalbattleground.enemy`](docs/javadoc/com/elementalbattleground/enemy/package-summary.html) — ศัตรูและบอสทั้ง 9 คลาสพร้อม AI เฉพาะตัว
+  - [`com.elementalbattleground.factory`](docs/javadoc/com/elementalbattleground/factory/package-summary.html) — คลาสสร้างออบเจกต์ (`MonsterFactory`, `EnemyFactory`, `SkillFactory`)
+  - [`com.elementalbattleground.battle`](docs/javadoc/com/elementalbattleground/battle/package-summary.html) — เครื่องยนต์การต่อสู้ (`BattleSystem`, `DamageCalculator`, `EnemyAI`, `TurnManager`, `BattleListener`)
+  - [`com.elementalbattleground.game`](docs/javadoc/com/elementalbattleground/game/package-summary.html) — ระบบจัดการด่านและรางวัล (`GameManager`, `StageManager`, `WaveManager`, `RewardManager`)
+  - [`com.elementalbattleground.ui`](docs/javadoc/com/elementalbattleground/ui/package-summary.html) — หน้าจอ Custom Swing UI ทั้งหมด
+  - [`com.elementalbattleground.util`](docs/javadoc/com/elementalbattleground/util/package-summary.html) — ตัวสร้างภาพ Pixel-Art (`SpriteGenerator`), เสียง 8-Bit (`SoundGenerator`) และค่าคงที่ (`Constants`)
 
 ---
 
@@ -136,7 +136,7 @@
 
 ## 4. การทดสอบด้วย JUnit 5 และเหตุผลในการออกแบบชุดทดสอบ
 
-ชุดทดสอบทั้งหมดอยู่ใน `src/test/java/com/monsterarena/` รวม **7 คลาสทดสอบ (30 Test Cases — ผ่าน 100%)** ครอบคลุมทุกคลาสที่ทำหน้าที่ Logic โดยไม่มีการพึ่งพา UI:
+ชุดทดสอบทั้งหมดอยู่ใน `src/test/java/com/elementalbattleground/` รวม **7 คลาสทดสอบ (30 Test Cases — ผ่าน 100%)** ครอบคลุมทุกคลาสที่ทำหน้าที่ Logic โดยไม่มีการพึ่งพา UI:
 
 1. **`ElementTest` (3 tests):** ทดสอบตารางชนะทาง/แพ้ทางธาตุทั้ง 4 ธาตุ (`1.5x`, `0.75x`, `1.0x`) และข้อความ `SUPER EFFECTIVE!` / `NOT VERY EFFECTIVE!` เพื่อยืนยันว่าหัวใจของเกมธาตุคำนวณไม่ผิดพลาด
 2. **`CharacterAndMonsterTest` (4 tests):** ทดสอบค่าสเตตัสเริ่มต้นของ `IGNIS`, `AQUA`, `TERRA`, การสร้างผ่าน `MonsterFactory`, การจำกัดขอบเขต HP/MP (`clamp`) และกฎบัฟโจมตีห้ามซ้อนทับ (`non-stackable`)

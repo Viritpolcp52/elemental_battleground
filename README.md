@@ -40,7 +40,7 @@ elemental_battleground/
 ├── REPORT.md                         # Full Project Report, User Manual & OOP Analysis
 ├── UML.md                            # Complete Mermaid UML Class Diagrams (3 subsystems)
 └── src/
-    ├── main/java/com/monsterarena/
+    ├── main/java/com/elementalbattleground/
     │   ├── main/                     # Main.java (Swing EDT bootstrap)
     │   ├── model/                    # Character, PlayerMonster, Enemy, Boss, Skill, Element, StatusEffect
     │   ├── monster/                  # FireMonster (IGNIS), WaterMonster (AQUA), GrassMonster (TERRA)
@@ -51,7 +51,7 @@ elemental_battleground/
     │   ├── ui/                       # GameFrame, MainMenuPanel, CharacterSelectionPanel, BattlePanel, RewardPanel, ResultPanel, UITheme
     │   └── util/                     # SpriteGenerator, SoundGenerator, Constants
     ├── main/resources/sprites/       # Bundled ignis.png, aqua.png, terra.png starter sprites
-    └── test/java/com/monsterarena/   # 7 JUnit 5 test suites (30 tests)
+    └── test/java/com/elementalbattleground/   # 7 JUnit 5 test suites (30 tests)
 ```
 
 ---
