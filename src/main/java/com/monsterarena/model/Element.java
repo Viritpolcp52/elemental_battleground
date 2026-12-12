@@ -3,7 +3,7 @@ package com.monsterarena.model;
 import com.monsterarena.util.Constants;
 
 /**
- * Represents the four elemental affinities in Monster Arena and centralizes
+ * Represents the four elemental affinities in Elemental Battleground and centralizes
  * elemental advantage/disadvantage calculations.
  *
  * <p>Affinity triangle: {@code FIRE > GRASS > WATER > FIRE}.

@@ -23,7 +23,7 @@ public class GrassMonster extends PlayerMonster {
                 new ActiveSkill(
                         "sig_nature_guard",
                         "Nature Guard",
-                        "Deals 0.90x Grass dmg, doubles DEF (+100% 2t), heals 25 HP & cleanses Burn/Poison.",
+                        "Deals 0.90x Grass dmg, doubles DEF (+100% 2t), heals 25 HP & cleanses Burn/Poison/Chill.",
                         Element.GRASS,
                         20,
                         0.90,

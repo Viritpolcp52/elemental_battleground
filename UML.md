@@ -466,9 +466,14 @@ classDiagram
     }
 
     class UITheme {
+        +applyRetroHints(Graphics2D)$ void
         +drawPixelFrame(Graphics2D, int, int, int, int, Color, Color)$ void
         +drawStatBar(Graphics2D, int, int, int, int, double, int, Color, String)$ void
+        +getDynamicHpColor(double)$ Color
         +drawElementTag(Graphics2D, int, int, Element)$ void
+        +drawElementIcon(Graphics2D, Element, int, int)$ void
+        +drawElementalWheelLogo(Graphics2D, int, int)$ void
+        +drawStatusIcon(Graphics2D, StatusEffect, int, int)$ void
     }
 
     class PixelButton {
@@ -481,6 +486,7 @@ classDiagram
     class SpriteGenerator {
         -Map~String, BufferedImage~ SPRITE_CACHE$
         +getMonsterSprite(String, int)$ BufferedImage
+        +getMonsterSprite(String, int, int)$ BufferedImage
         +createHitFlashSprite(BufferedImage)$ BufferedImage
         +drawStageBackdrop(Graphics2D, int, int, int)$ void
         +getElementColor(Element)$ Color
@@ -492,6 +498,8 @@ classDiagram
         +startBgm()$ void
         +stopBgm()$ void
         +toggleMute()$ boolean
+        +isMuted()$ boolean
+        +setMuted(boolean)$ void
         +playClick()$ void
         +playAttack()$ void
         +playCrit()$ void

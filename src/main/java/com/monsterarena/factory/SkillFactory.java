@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Factory providing all unlockable active and passive reward skills in Monster Arena.
+ * Factory providing all unlockable active and passive reward skills in Elemental Battleground.
  */
 public final class SkillFactory {
 

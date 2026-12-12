@@ -1,7 +1,7 @@
 package com.monsterarena.model;
 
 /**
- * Represents the high-level screen and flow states of the Monster Arena game.
+ * Represents the high-level screen and flow states of the Elemental Battleground game.
  */
 public enum GameState {
     MAIN_MENU,

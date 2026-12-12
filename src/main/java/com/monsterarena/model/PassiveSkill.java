@@ -6,7 +6,7 @@ package com.monsterarena.model;
 public class PassiveSkill implements Skill {
 
     /**
-     * Enumerates all passive upgrade mechanics supported in Monster Arena.
+     * Enumerates all passive upgrade mechanics supported in Elemental Battleground.
      */
     public enum EffectType {
         IRON_SKIN,

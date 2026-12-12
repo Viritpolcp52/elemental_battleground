@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
- * Application entry point for Monster Arena.
+ * Application entry point for Elemental Battleground.
  * Safely initializes and displays the Swing UI on the Event Dispatch Thread (EDT).
  */
 public final class Main {
@@ -15,7 +15,7 @@ public final class Main {
     }
 
     /**
-     * Launches Monster Arena on the Swing Event Dispatch Thread.
+     * Launches Elemental Battleground on the Swing Event Dispatch Thread.
      *
      * @param args command-line arguments (unused)
      */

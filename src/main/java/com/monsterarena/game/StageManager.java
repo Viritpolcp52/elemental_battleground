@@ -5,7 +5,7 @@ import com.monsterarena.model.Element;
 import com.monsterarena.util.Constants;
 
 /**
- * Manages stage progression across the 3 realms of Monster Arena:
+ * Manages stage progression across the 3 realms of Elemental Battleground:
  * Enchanted Forest (Stage 1), Volcanic Land (Stage 2), and Dark Realm (Stage 3).
  */
 public class StageManager {

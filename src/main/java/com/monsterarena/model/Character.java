@@ -3,7 +3,7 @@ package com.monsterarena.model;
 import com.monsterarena.util.Constants;
 
 /**
- * Abstract base class for all combat entities in Monster Arena, including playable monsters,
+ * Abstract base class for all combat entities in Elemental Battleground, including playable monsters,
  * regular enemies, and stage bosses.
  *
  * <p>All state fields are strictly encapsulated as {@code private}, with controlled

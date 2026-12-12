@@ -1,7 +1,7 @@
 package com.monsterarena.util;
 
 /**
- * Central repository of gameplay, combat, progression, and UI constants for Monster Arena.
+ * Central repository of gameplay, combat, progression, and UI constants for Elemental Battleground.
  */
 public final class Constants {
 

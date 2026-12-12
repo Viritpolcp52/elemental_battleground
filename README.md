@@ -3,7 +3,7 @@
 A self-contained **2D Turn-Based Elemental RPG** built with **Java 17, Java Swing, Maven, and JUnit 5**.
 
 - **Resolution:** `960 x 540` centered custom-painted Swing UI
-- **Self-Contained Assets:** 100% programmatic pixel-art sprites (`BufferedImage` + `Graphics2D`) and 8-bit chiptune BGM/SFX (`javax.sound.sampled`) — zero external image or audio files required
+- **Self-Contained Assets:** Bundled starter sprites (`ignis.png`, `aqua.png`, `terra.png` inside `src/main/resources/sprites/` with programmatic fallback), 100% programmatic enemy pixel-art (`BufferedImage` + `Graphics2D`), and synthesized 8-bit chiptune BGM/SFX (`javax.sound.sampled`) — zero external files required outside the JAR
 - **Campaign:** 3 Playable Elemental Starters (`IGNIS`, `AQUA`, `TERRA`), 3 Stages × 3 Waves (9 Battles including 3 Enrage-capable Bosses), Percentage-based Elemental Status Effects (`BURN`, `CHILL`, `POISON`), and 12 Unlockable Active & Passive Skills
 - **Testing:** 30 JUnit 5 tests across 7 test suites covering every logic class (`100% pass`)
 
@@ -50,6 +50,7 @@ elemental_battleground/
     │   ├── game/                     # GameManager, StageManager, WaveManager, RewardManager
     │   ├── ui/                       # GameFrame, MainMenuPanel, CharacterSelectionPanel, BattlePanel, RewardPanel, ResultPanel, UITheme
     │   └── util/                     # SpriteGenerator, SoundGenerator, Constants
+    ├── main/resources/sprites/       # Bundled ignis.png, aqua.png, terra.png starter sprites
     └── test/java/com/monsterarena/   # 7 JUnit 5 test suites (30 tests)
 ```
 

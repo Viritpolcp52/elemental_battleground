@@ -18,7 +18,7 @@ public final class SoundGenerator {
 
     private static final float SAMPLE_RATE = 22050f;
     private static final ExecutorService SFX_EXECUTOR = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "MonsterArena-SFX");
+        Thread t = new Thread(r, "ElementalBattleground-SFX");
         t.setDaemon(true);
         return t;
     });

@@ -1,7 +1,7 @@
 package com.monsterarena.model;
 
 /**
- * Contract for all unlockable and innate skills in Monster Arena.
+ * Contract for all unlockable and innate skills in Elemental Battleground.
  * Implemented polymorphically by {@link ActiveSkill} and {@link PassiveSkill}.
  */
 public interface Skill {
