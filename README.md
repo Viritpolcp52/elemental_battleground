@@ -12,7 +12,7 @@ A self-contained **2D Turn-Based Elemental RPG** built with **Java 17, Java Swin
 ## Quick Start
 
 ### 1. Run the Standalone Executable JAR
-A ready-to-run fat JAR is packaged at [`ElementalBattleground.jar`](ElementalBattleground.jar). Copy it into **any folder** and run:
+A ready-to-run fat JAR is packaged at [`release/ElementalBattleground.jar`](release/ElementalBattleground.jar). Copy it into **any folder** and run:
 
 ```powershell
 java -jar ElementalBattleground.jar
@@ -33,7 +33,8 @@ mvn clean package
 ```text
 elemental_battleground/
 ├── pom.xml                           # Java 17, JUnit 5, Maven Shade & Javadoc config
-├── ElementalBattleground.jar         # Standalone runnable fat JAR
+├── release/
+│   └── ElementalBattleground.jar     # Standalone runnable fat JAR
 ├── docs/
 │   └── javadoc/index.html            # Generated HTML JavaDoc API documentation
 ├── REPORT.md                         # Full Project Report, User Manual & OOP Analysis

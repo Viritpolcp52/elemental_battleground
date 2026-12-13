@@ -9,7 +9,7 @@
 
 ### 1.1 การเปิดใช้งานเกม (How to Launch)
 - **วิธีที่ 1 — รันจากไฟล์ Executable JAR (แนะนำสำหรับทดสอบ Standalone):**
-  1. คัดลอกไฟล์ [`ElementalBattleground.jar`](ElementalBattleground.jar) ไปวางในโฟลเดอร์ใดก็ได้ (ไม่ต้องมีไฟล์รูปหรือเสียงแนบไปด้วย)
+  1. คัดลอกไฟล์ [`release/ElementalBattleground.jar`](release/ElementalBattleground.jar) ไปวางในโฟลเดอร์ใดก็ได้ (ไม่ต้องมีไฟล์รูปหรือเสียงแนบไปด้วย)
   2. ดับเบิลคลิกไฟล์ `ElementalBattleground.jar` หรือเปิด Terminal/PowerShell ในโฟลเดอร์นั้นแล้วรันคำสั่ง:
      ```powershell
      java -jar ElementalBattleground.jar
